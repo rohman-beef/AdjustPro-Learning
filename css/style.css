@@ -1,0 +1,208 @@
+/* =========================================
+   VARIABLES
+   ========================================= */
+:root {
+  --cream: #F5EFE6;
+  --cream-dark: #E8DFD0;
+  --navy: #1B3A4B;
+  --navy-dark: #0F2530;
+  --ochre: #D98E04;
+  --ochre-light: #F2A93B;
+  --sage: #6B8E6F;
+  --brick: #A64B2A;
+  --ink: #2A2A2A;
+}
+
+/* =========================================
+   BASE STYLES
+   ========================================= */
+body {
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+input, select, textarea {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* =========================================
+   TYPOGRAPHY
+   ========================================= */
+.font-display {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+}
+
+/* =========================================
+   CUSTOM UTILITIES (Terkait dengan Tailwind)
+   ========================================= */
+.bg-cream { background-color: var(--cream); }
+.bg-cream-dark { background-color: var(--cream-dark); }
+.bg-navy { background-color: var(--navy); }
+.bg-navy-dark { background-color: var(--navy-dark); }
+.bg-ochre { background-color: var(--ochre); }
+.bg-ochre-light { background-color: var(--ochre-light); }
+.bg-sage { background-color: var(--sage); }
+.bg-brick { background-color: var(--brick); }
+
+.text-cream { color: var(--cream); }
+.text-navy { color: var(--navy); }
+.text-ochre { color: var(--ochre); }
+.text-sage { color: var(--sage); }
+.text-brick { color: var(--brick); }
+
+.border-navy { border-color: var(--navy); }
+.border-ochre { border-color: var(--ochre); }
+
+.scroll-smooth-custom {
+  scroll-behavior: smooth;
+}
+
+/* =========================================
+   TEXTURES & ORNAMENTS
+   ========================================= */
+.paper-texture {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(217, 142, 4, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(27, 58, 75, 0.04) 0%, transparent 50%);
+}
+
+.hero-ornament {
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(27, 58, 75, 0.08) 8px, rgba(27, 58, 75, 0.08) 9px);
+}
+
+/* =========================================
+   BRUTALIST SHADOWS & EFFECTS
+   ========================================= */
+.brutal-shadow {
+  box-shadow: 6px 6px 0px 0px var(--navy);
+}
+
+.brutal-shadow-sm {
+  box-shadow: 3px 3px 0px 0px var(--navy);
+}
+
+.brutal-shadow-ochre {
+  box-shadow: 6px 6px 0px 0px var(--ochre);
+}
+
+.brutal-btn {
+  transition: all 0.15s ease;
+  box-shadow: 4px 4px 0px 0px var(--navy-dark);
+}
+
+.brutal-btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--navy-dark);
+}
+
+.brutal-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--navy-dark);
+}
+
+/* =========================================
+   COMPONENTS
+   ========================================= */
+.journal-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 8px 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+}
+
+.journal-input:focus {
+  background: rgba(242, 169, 59, 0.1);
+}
+
+.tab-active {
+  background: var(--navy);
+  color: var(--cream);
+}
+
+.module-card:hover .module-arrow {
+  transform: translateX(4px);
+}
+
+.module-arrow {
+  transition: transform 0.2s ease;
+}
+
+/* Journal Table Styles */
+table.journal-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table.journal-table th,
+table.journal-table td {
+  border: 2px solid var(--navy);
+  padding: 0;
+}
+
+table.journal-table th {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 10px 8px;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Validation Colors */
+.check-correct {
+  background: #D4EDDA !important;
+  border-color: #28A745 !important;
+}
+
+.check-wrong {
+  background: #F8D7DA !important;
+  border-color: #DC3545 !important;
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.pulse-dot {
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* =========================================
+   PRINT STYLES
+   ========================================= */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-area { box-shadow: none !important; border: 1px solid #000 !important; }
+}
